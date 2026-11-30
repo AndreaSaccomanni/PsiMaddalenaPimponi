@@ -76,9 +76,11 @@ Il dominio personalizzato è impostato in **Settings → Pages → Custom domain
 | `@` | A | `185.199.109.153` |
 | `@` | A | `185.199.110.153` |
 | `@` | A | `185.199.111.153` |
-| `www` | CNAME | `andreassaccomanni.github.io` |
+| `www` | CNAME | `andreasaccomanni.github.io` |
 
 Un dominio può stare su un solo host: non lasciare record `AAAA` o record verso altri servizi.
+
+Con l'apice impostato come dominio personalizzato, GitHub reindirizza automaticamente `www` all'apice con un 301 e il certificato copre entrambi i nomi. Dopo aver creato il record `www`, l'HTTPS su `www` può richiedere da pochi minuti a 24 ore: fino ad allora solo l'apice ha il certificato valido.
 
 ---
 
