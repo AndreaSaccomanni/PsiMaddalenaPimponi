@@ -154,6 +154,13 @@ select:focus-visible {
 
 .eyebrow--center { justify-content: center; }
 
+.section-logo {
+    display: block;
+    width: clamp(110px, 13vw, 150px);
+    height: auto;
+    margin: 0 auto 18px;
+}
+
 .spiral-mark {
     width: .55em;
     height: .55em;
@@ -501,6 +508,13 @@ select:focus-visible {
     text-transform: uppercase;
 }
 
+.hero-logo {
+    width: clamp(130px, 15vw, 175px);
+    height: auto;
+    margin-top: 2px;
+    opacity: .92;
+}
+
 /* ---------- Striscia di fiducia ---------- */
 
 .trust-strip {
@@ -519,9 +533,11 @@ select:focus-visible {
     padding: 22px clamp(12px, 2.5vw, 32px);
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 12px;
     font-size: var(--text-sm);
     color: var(--ink-soft);
+    text-align: center;
 }
 
 .trust-item + .trust-item { border-left: 1px solid var(--line); }
@@ -562,25 +578,37 @@ select:focus-visible {
 .paper-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: 18px;
     margin-top: 2.4em;
     text-align: left;
 }
 
 .paper-card {
     position: relative;
-    min-height: 172px;
-    padding: 22px 22px 20px;
-    display: grid;
-    align-content: space-between;
-    gap: 18px;
+    min-height: 168px;
+    padding: 26px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
     color: var(--ink);
-    background: var(--white);
+    background: linear-gradient(165deg, var(--white) 0%, #fdf8fb 100%);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     box-shadow: var(--shadow-1);
     text-decoration: none;
+    overflow: hidden;
     transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+/* Filo decorativo in alto: dà gerarchia alla card ora che non c'è più il numero. */
+.paper-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rose), var(--blush-strong) 65%, transparent);
+    opacity: .8;
+    transition: opacity .22s ease;
 }
 
 .paper-card:hover {
@@ -589,28 +617,42 @@ select:focus-visible {
     box-shadow: var(--shadow-2);
 }
 
-.paper-index {
-    color: var(--rose-text);
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: var(--text-sm);
-    letter-spacing: .12em;
+.paper-card:hover::before { opacity: 1; }
+
+.paper-card:focus-visible {
+    outline: 3px solid var(--rose-text);
+    outline-offset: 3px;
 }
 
 .paper-title {
     font-family: "Playfair Display", Georgia, serif;
-    font-size: 1.12rem;
-    line-height: 1.35;
+    font-size: clamp(1.08rem, 1rem + .3vw, 1.22rem);
+    line-height: 1.4;
     letter-spacing: 0;
+    text-wrap: balance;
 }
 
 .paper-card .card-arrow {
-    justify-self: end;
+    margin-top: auto;
+    align-self: flex-end;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: var(--blush);
     color: var(--rose-text);
-    font-size: 1.15rem;
-    transition: transform .22s ease;
+    font-size: 1rem;
+    line-height: 1;
+    transition: transform .22s ease, background .22s ease, color .22s ease;
 }
 
-.paper-card:hover .card-arrow { transform: translateX(4px); }
+.paper-card:hover .card-arrow {
+    transform: translateX(3px);
+    background: var(--rose);
+    color: var(--white);
+}
 
 .handwritten {
     margin: 2.4em 0 0;
@@ -737,6 +779,14 @@ select:focus-visible {
 }
 
 .page-hero-art svg { width: 100%; height: auto; display: block; }
+
+/* Marchio del sito: il rametto con la spirale estratto dal logo, usato come elemento decorativo. */
+.page-hero-logo {
+    width: clamp(170px, 24vw, 270px);
+    aspect-ratio: auto;
+}
+
+.page-hero-logo img { display: block; width: 100%; height: auto; }
 
 .page-hero h1 {
     max-width: 22ch;
@@ -897,21 +947,13 @@ blockquote cite {
     padding-block: clamp(40px, 6vw, 68px);
     display: grid;
     grid-template-columns: .7fr 1.3fr;
+    align-items: center;
     gap: clamp(20px, 5vw, 64px);
     border-bottom: 1px solid var(--line);
 }
 
 .topic-row:last-child { border-bottom: 0; }
 .topic-row > div { min-width: 0; }
-.topic-number {
-    display: block;
-    margin-bottom: .4em;
-    color: var(--rose-text);
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: 1.1rem;
-    letter-spacing: .14em;
-}
-
 .topic-row h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
 .topic-row h3 { margin: .1em 0 .5em; font-size: 1.1rem; font-style: italic; font-weight: 400; }
 .topic-row p { margin-bottom: .8em; color: var(--ink-soft); }
@@ -1352,6 +1394,9 @@ body.senza-float .whatsapp-float { display: none; }
 
     .page-hero-inner { grid-template-columns: 1fr; }
     .page-hero-art { display: none; }
+    .page-hero-logo { display: block; justify-self: start; width: 130px; margin-top: 4px; }
+    .hero-logo { width: 135px; }
+    .section-logo { width: 120px; margin-bottom: 14px; }
 
     .hero { grid-template-columns: 1fr; gap: 40px; }
     .hero-copy { max-width: none; }
@@ -1445,7 +1490,7 @@ body.senza-float .whatsapp-float { display: none; }
     .brand-mark svg { width: 20px; height: 20px; }
 
     .paper-grid { grid-template-columns: 1fr; }
-    .paper-card { min-height: 0; }
+    .paper-card { min-height: 148px; }
 
     .timeline::before { left: 86px; }
     .timeline li { grid-template-columns: 70px 1fr; gap: 30px; }
