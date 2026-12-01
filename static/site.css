@@ -1193,35 +1193,7 @@ blockquote cite {
     height: 230px;
     display: block;
     border: 0;
-    filter: saturate(.85) contrast(.98);
 }
-
-/* La mappa di Google viene incorporata solo dopo un clic esplicito: prima di allora il
-   browser non contatta i server di Google e l'indirizzo IP del visitatore resta al sito. */
-.map-placeholder {
-    width: 100%;
-    min-height: 230px;
-    padding: 24px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    border: 0;
-    border-top: 1px dashed var(--line-strong);
-    background: var(--sand);
-    color: var(--ink);
-    font: inherit;
-    font-size: var(--text-sm);
-    text-align: center;
-    cursor: pointer;
-    transition: background .2s ease;
-}
-
-.map-placeholder:hover { background: var(--blush); }
-.map-placeholder:focus-visible { outline: 3px solid var(--rose-text); outline-offset: -3px; }
-.map-placeholder strong { display: block; font-size: var(--text-sm); }
-.map-placeholder span { max-width: 32em; color: var(--muted); font-size: var(--text-xs); line-height: 1.5; }
 
 .map-privacy-note {
     margin: 16px 0 0;

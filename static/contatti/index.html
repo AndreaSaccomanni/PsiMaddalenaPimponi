@@ -164,10 +164,11 @@
                     <p>Piazza del Fanello, 27<br />Orvieto (TR)</p>
                     <a class="button button-outline" href="https://www.google.com/maps/search/?api=1&query=Piazza%20del%20Fanello%2C%2027%2C%20Orvieto%20%28TR%29" target="_blank" rel="noopener noreferrer">Apri in Google Maps <span>↗</span></a>
                 </div>
-                <button type="button" class="map-placeholder" data-mappa-src="https://www.google.com/maps?q=Piazza%20del%20Fanello%2C%2027%2C%20Orvieto%20%28TR%29&output=embed" data-mappa-titolo="Mappa dello studio di Orvieto">
-                    <strong>Mostra la mappa di Orvieto</strong>
-                    <span>L’immagine arriva da Google e si carica solo se premi qui: prima nessun dato viene inviato a Google.</span>
-                </button>
+                <iframe title="Mappa dello studio di Orvieto, vista satellite"
+                        src="https://www.google.com/maps?q=Piazza%20del%20Fanello%2C%2027%2C%20Orvieto%20%28TR%29&t=k&z=16&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen></iframe>
             </article>
             <article class="map-card">
                 <div class="map-details">
@@ -176,13 +177,14 @@
                     <p>Via Tuderte, 428/A<br />Narni (TR)</p>
                     <a class="button button-outline" href="https://www.google.com/maps/search/?api=1&query=Via%20Tuderte%2C%20428/A%2C%20Narni%20%28TR%29" target="_blank" rel="noopener noreferrer">Apri in Google Maps <span>↗</span></a>
                 </div>
-                <button type="button" class="map-placeholder" data-mappa-src="https://www.google.com/maps?q=Via%20Tuderte%2C%20428/A%2C%20Narni%20%28TR%29&output=embed" data-mappa-titolo="Mappa dello studio di Narni">
-                    <strong>Mostra la mappa di Narni</strong>
-                    <span>L’immagine arriva da Google e si carica solo se premi qui: prima nessun dato viene inviato a Google.</span>
-                </button>
+                <iframe title="Mappa dello studio di Narni, vista satellite"
+                        src="https://www.google.com/maps?q=Via%20Tuderte%2C%20428/A%2C%20Narni%20%28TR%29&t=k&z=16&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen></iframe>
             </article>
         </div>
-        <p class="map-privacy-note">Le mappe incorporate di Google restano spente finché non le attivi: è una scelta di privacy, puoi sempre aprire lo studio in Google Maps con il pulsante accanto.</p>
+        <p class="map-privacy-note">Le mappe sono mostrate in vista satellite e si caricano automaticamente da Google, che riceve l’indirizzo IP del visitatore. Puoi sempre aprire lo studio in Google Maps con il pulsante accanto.</p>
     </div>
 </section>
     </main>
@@ -234,7 +236,6 @@
 </a>
 
     <script src="../js/navigation.js"></script>
-    <script src="../js/maps.js"></script>
     <script src="../js/form.js"></script>
 </body>
 
