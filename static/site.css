@@ -1195,13 +1195,6 @@ blockquote cite {
     border: 0;
 }
 
-.map-privacy-note {
-    margin: 16px 0 0;
-    color: var(--muted);
-    font-size: var(--text-xs);
-    line-height: 1.6;
-}
-
 /* Campo esca per i bot: invisibile agli occhi e agli screen reader, non raggiungibile da tastiera. */
 .form-honeypot {
     position: absolute;
@@ -1306,7 +1299,6 @@ blockquote cite {
         0 0 0 6px rgba(74, 43, 60, .12);
 }
 
-body.senza-float .whatsapp-float { display: none; }
 .whatsapp-float svg { width: 26px; height: 26px; }
 @media (max-width: 480px) {
     .whatsapp-float { width: 54px; height: 54px; }
