@@ -1358,7 +1358,7 @@ blockquote cite {
 
     .page-hero-inner { grid-template-columns: 1fr; }
     .page-hero-art { display: none; }
-    .page-hero-logo { display: block; justify-self: start; width: 130px; margin-top: 4px; }
+    .page-hero-logo { display: block; justify-self: center; width: 130px; margin-top: 4px; }
     .hero-logo { width: 135px; }
     .section-logo { width: 120px; margin-bottom: 14px; }
 
