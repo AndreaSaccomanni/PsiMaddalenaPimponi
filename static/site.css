@@ -1572,8 +1572,31 @@ blockquote cite {
     .form-grid { grid-template-columns: 1fr; }
     .form-field { grid-column: 1 / -1; }
 
-    .footer-inner { grid-template-columns: 1fr; gap: 28px; }
-    .footer-bottom { flex-direction: column; }
+    .site-footer { padding: 32px 0 14px; }
+    .footer-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px 20px;
+        padding-bottom: 20px;
+    }
+    .footer-about { grid-column: 1 / -1; }
+    .footer-about .brand { margin-bottom: 10px; }
+    .footer-about p { margin-bottom: 6px; font-size: 13px; line-height: 1.55; }
+    .footer-inner h2 { margin-bottom: 8px; font-size: 10px; }
+    .footer-inner > div:not(.footer-about) a {
+        margin-bottom: 6px;
+        gap: 6px;
+        font-size: 13px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+    .footer-inner svg { width: 14px; height: 14px; }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 4px;
+        padding-top: 12px;
+        font-size: 11.5px;
+        line-height: 1.5;
+    }
 }
 
 @media (max-width: 420px) {
