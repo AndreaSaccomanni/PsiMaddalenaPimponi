@@ -63,7 +63,7 @@ Il sito è fatto solo di file HTML, CSS e JavaScript nella cartella `static/`. N
 
 ### Cookie, consenso e contenuti esterni
 
-- Il sito non usa cookie propri né analytics. Al primo accesso compare un banner in fondo alla pagina, con la **X** in alto a destra per chiudere senza accettare.
+- Il sito non usa cookie propri né analytics. Al primo accesso compare un banner centrato in fondo alla pagina, con la **X** in alto a destra per chiudere senza accettare.
 - **X** e **Solo necessari** chiudono il banner senza caricare nulla di esterno; **Accetta tutti** abilita le mappe Google. La scelta è salvata in `sessionStorage` con la chiave `psicologamaddalenapimponi_cookie_consent` (valore `all` oppure `necessary`): vale per la scheda corrente e si azzera alla chiusura di scheda o browser, quindi il banner ricompare.
 - Le mappe Google della pagina `/contatti/` non hanno un indirizzo nel codice HTML: il browser non contatta Google finché il visitatore non preme **Mostra la mappa** (anche senza accettare) o non sceglie **Accetta tutti**. Se il consenso viene tolto da **Preferenze cookie** nel footer, le mappe già caricate vengono scaricate.
 - I font (`static/fonts/`) e le icone sono serviti dallo stesso dominio: nessuna richiesta a Google Fonts o CDN esterne.
