@@ -67,7 +67,7 @@ Il sito è fatto solo di file HTML, CSS e JavaScript nella cartella `static/`. N
 - **X** e **Solo necessari** chiudono il banner senza caricare nulla di esterno; **Accetta tutti** abilita le mappe Google. La scelta è salvata in `sessionStorage` con la chiave `psicologamaddalenapimponi_cookie_consent` (valore `all` oppure `necessary`): vale per la scheda corrente e si azzera alla chiusura di scheda o browser, quindi il banner ricompare.
 - Le mappe Google della pagina `/contatti/` non hanno un indirizzo nel codice HTML: il browser non contatta Google finché il visitatore non preme **Mostra la mappa** (anche senza accettare) o non sceglie **Accetta tutti**. Se il consenso viene tolto da **Preferenze cookie** nel footer, le mappe già caricate vengono scaricate.
 - I font (`static/fonts/`) e le icone sono serviti dallo stesso dominio: nessuna richiesta a Google Fonts o CDN esterne.
-- Dati legali compilati: P.IVA 01733700551 nel footer di tutte le pagine, indirizzo della titolare (Piazza Monte Rosa, Orvieto Scalo) nella sezione 1 di `/privacy/`, conservazione delle email 24 mesi dall’ultimo contatto, log tecnici rinviati all’informativa di GitHub Pages. Nessun segnaposto `----------------` residuo.
+- Dati legali compilati: P.IVA 01733700551 nel footer di tutte le pagine, indirizzo della titolare (Piazza Monte Rosa, Orvieto Scalo (TR)) nella sezione 1 di `/privacy/`, conservazione delle email 24 mesi dall’ultimo contatto, log tecnici rinviati all’informativa di GitHub Pages. Nessun segnaposto `----------------` residuo.
 
 ### Mappe e WhatsApp
 
@@ -99,6 +99,7 @@ Con l'apice impostato come dominio personalizzato, GitHub reindirizza automatica
 - **Pulsante WhatsApp**: flottante in basso a destra su tutte le pagine tranne `/contatti/`.
 - **Studi in home**: la sezione "Dove ricevo" della home mostra le card degli studi di Orvieto e Narni, con il pulsante "Mostra la mappa" che apre Google Maps in una nuova scheda.
 - **Privacy e cookie**: aggiunto il banner cookie con X in alto a destra, consenso in `sessionStorage`, mappe Google caricate solo su clic o consenso, pagina `/privacy/` riscritta con i dati reali del sito, dati legali completati (P.IVA 01733700551 in tutti i footer, indirizzo e tempi di conservazione in `/privacy/`), modulo contatti ridotto ai soli campi necessari (rimosso il telefono).
+- **Studio di Orvieto**: l’indirizzo passa dal Centro Diagnostico Eolo di Piazza del Fanello 27 allo Studio Privato di Piazza Monte Rosa, Orvieto Scalo (TR), in home, contatti, FAQ, mappa Google e dati strutturati.
 
 ---
 
