@@ -100,6 +100,7 @@ Con l'apice impostato come dominio personalizzato, GitHub reindirizza automatica
 - **Studi in home**: la sezione "Dove ricevo" della home mostra le card degli studi di Orvieto e Narni, con il pulsante "Mostra la mappa" che apre Google Maps in una nuova scheda.
 - **Privacy e cookie**: aggiunto il banner cookie con X in alto a destra, consenso in `sessionStorage`, mappe Google caricate solo su clic o consenso, pagina `/privacy/` riscritta con i dati reali del sito, dati legali completati (P.IVA 01733700551 in tutti i footer, indirizzo e tempi di conservazione in `/privacy/`), modulo contatti ridotto ai soli campi necessari (rimosso il telefono).
 - **Studio di Orvieto**: l’indirizzo passa dal Centro Diagnostico Eolo di Piazza del Fanello 27 allo Studio Privato di Piazza Monte Rosa, Orvieto Scalo (TR), in home, contatti, FAQ, mappa Google e dati strutturati.
+- **Pagina privacy**: rimossa l’illustrazione accanto al titolo; l’intestazione ora occupa tutta la larghezza.
 
 ---
 
