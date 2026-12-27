@@ -30,7 +30,7 @@ Il sito è fatto solo di file HTML, CSS e JavaScript nella cartella `static/`. N
 |---|---|
 | Pagine | `static/index.html`, `static/chi-sono/`, `static/di-cosa-mi-occupo/`, `static/domande-frequenti/`, `static/contatti/`, `static/privacy/`, `static/404.html` |
 | Stili | `static/site.css` |
-| Script | `static/js/navigation.js` (menu e comportamento), `static/js/form.js` (modulo contatti), `static/js/maps.js` (mappe) |
+| Script | `static/js/navigation.js` (menu e comportamento), `static/js/consent.js` (banner cookie e mappe bloccate), `static/js/form.js` (modulo contatti) |
 | Immagini e font | `static/images/`, `static/fonts/`, `static/favicon.*`, `static/apple-touch-icon.png` |
 | SEO | `static/sitemap.xml`, `static/robots.txt`, dati strutturati JSON-LD in ogni pagina |
 | Dominio | `static/CNAME` (`psicologamaddalenapimponi.it`) |
@@ -51,19 +51,27 @@ Il sito è fatto solo di file HTML, CSS e JavaScript nella cartella `static/`. N
 | `/di-cosa-mi-occupo/` | Aree di intervento |
 | `/domande-frequenti/` | Domande frequenti sul primo colloquio e sul percorso |
 | `/contatti/` | Modulo, telefono, WhatsApp, email, sedi e mappe |
-| `/privacy/` | Informativa sul trattamento dei dati |
+| `/privacy/` | Informativa privacy e cookie: titolare, dati, finalità, conservazione, diritti, storage del banner e mappe |
 | `/404.html` | Pagina per indirizzi inesistenti |
 
 ### Modulo contatti
 
-- Campi: nome, email, telefono facoltativo, argomento, messaggio. Il consenso privacy è obbligatorio.
+- Campi: nome e cognome, email, argomento (facoltativo), messaggio. Il consenso privacy è obbligatorio.
 - Il campo nascosto `website` è una trappola per i robot: se viene compilato, il modulo non invia nulla.
 - Se la costante `ENDPOINT` in `static/js/form.js` è vuota, il modulo apre il programma di posta con il messaggio già compilato verso la casella della professionista.
 - Se `ENDPOINT` contiene l'indirizzo di un servizio di inoltro (per esempio Formspree), il messaggio parte direttamente dal browser.
 
+### Cookie, consenso e contenuti esterni
+
+- Il sito non usa cookie propri né analytics. Al primo accesso compare un banner in fondo alla pagina, con la **X** in alto a destra per chiudere senza accettare.
+- **X** e **Solo necessari** chiudono il banner senza caricare nulla di esterno; **Accetta tutti** abilita le mappe Google. La scelta è salvata in `sessionStorage` con la chiave `psicologamaddalenapimponi_cookie_consent` (valore `all` oppure `necessary`): vale per la scheda corrente e si azzera alla chiusura di scheda o browser, quindi il banner ricompare.
+- Le mappe Google della pagina `/contatti/` non hanno un indirizzo nel codice HTML: il browser non contatta Google finché il visitatore non preme **Mostra la mappa** (anche senza accettare) o non sceglie **Accetta tutti**. Se il consenso viene tolto da **Preferenze cookie** nel footer, le mappe già caricate vengono scaricate.
+- I font (`static/fonts/`) e le icone sono serviti dallo stesso dominio: nessuna richiesta a Google Fonts o CDN esterne.
+- Dati legali compilati: P.IVA 01733700551 nel footer di tutte le pagine, indirizzo della titolare (Piazza Monte Rosa, Orvieto Scalo) nella sezione 1 di `/privacy/`, conservazione delle email 24 mesi dall’ultimo contatto, log tecnici rinviati all’informativa di GitHub Pages. Nessun segnaposto `----------------` residuo.
+
 ### Mappe e WhatsApp
 
-- Le mappe Google non vengono caricate finché il visitatore non preme "Mostra la mappa": prima di quel clic non parte nessuna richiesta a Google.
+- Le mappe Google non vengono caricate finché il visitatore non preme "Mostra la mappa": prima di quel clic non parte nessuna richiesta a Google. Dalla pagina `/contatti/` il pulsante carica la mappa incorporata nella stessa pagina (solo quella), dalla home apre Google Maps in una nuova scheda.
 - Il pulsante WhatsApp flottante compare in basso a destra su tutte le pagine che non sono marcate con `senza-float` nel tag `<body>`. La pagina `/contatti/` lo nasconde perché ha già il pulsante WhatsApp nella propria sezione.
 
 ### Dominio e DNS
@@ -90,6 +98,7 @@ Con l'apice impostato come dominio personalizzato, GitHub reindirizza automatica
 - **Mappe su clic**: le mappe Google si caricano solo quando il visitatore le attiva.
 - **Pulsante WhatsApp**: flottante in basso a destra su tutte le pagine tranne `/contatti/`.
 - **Studi in home**: la sezione "Dove ricevo" della home mostra le card degli studi di Orvieto e Narni, con il pulsante "Mostra la mappa" che apre Google Maps in una nuova scheda.
+- **Privacy e cookie**: aggiunto il banner cookie con X in alto a destra, consenso in `sessionStorage`, mappe Google caricate solo su clic o consenso, pagina `/privacy/` riscritta con i dati reali del sito, dati legali completati (P.IVA 01733700551 in tutti i footer, indirizzo e tempi di conservazione in `/privacy/`), modulo contatti ridotto ai soli campi necessari (rimosso il telefono).
 
 ---
 

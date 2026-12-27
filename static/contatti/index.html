@@ -93,10 +93,6 @@
                         <span class="form-error" data-per="email"></span>
                     </div>
                     <div class="form-field full-field">
-                        <label for="contact-phone">Telefono <span>(facoltativo)</span></label>
-                        <input id="contact-phone" name="telefono" type="tel" autocomplete="tel" maxlength="30" />
-                    </div>
-                    <div class="form-field full-field">
                         <label for="contact-subject">Di cosa vorresti parlarmi? <span>(facoltativo)</span></label>
                         <select id="contact-subject" name="argomento">
                             <option value="">Seleziona un argomento</option>
@@ -164,11 +160,17 @@
                     <p>Piazza del Fanello, 27<br />Orvieto (TR)</p>
                     <a class="button button-outline" href="https://www.google.com/maps/search/?api=1&query=Piazza%20del%20Fanello%2C%2027%2C%20Orvieto%20%28TR%29" target="_blank" rel="noopener noreferrer">Apri in Google Maps <span>↗</span></a>
                 </div>
-                <iframe title="Mappa dello studio di Orvieto, vista satellite"
-                        src="https://www.google.com/maps?q=Piazza%20del%20Fanello%2C%2027%2C%20Orvieto%20%28TR%29&t=k&z=16&output=embed"
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"
-                        allowfullscreen></iframe>
+                <div class="consent-embed" data-consent-embed>
+                    <div class="consent-embed__placeholder" data-consent-placeholder>
+                        <p>La mappa di Google si carica solo dopo un tuo clic o con il consenso ai contenuti esterni.</p>
+                        <button type="button" class="button button-outline" data-consent-load>Mostra la mappa</button>
+                    </div>
+                    <iframe title="Mappa dello studio di Orvieto, vista satellite"
+                            data-consent-src="https://www.google.com/maps?q=Piazza%20del%20Fanello%2C%2027%2C%20Orvieto%20%28TR%29&t=k&z=16&output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen hidden></iframe>
+                </div>
             </article>
             <article class="map-card">
                 <div class="map-details">
@@ -177,11 +179,17 @@
                     <p>Via Tuderte, 428/A<br />Narni (TR)</p>
                     <a class="button button-outline" href="https://www.google.com/maps/search/?api=1&query=Via%20Tuderte%2C%20428/A%2C%20Narni%20%28TR%29" target="_blank" rel="noopener noreferrer">Apri in Google Maps <span>↗</span></a>
                 </div>
-                <iframe title="Mappa dello studio di Narni, vista satellite"
-                        src="https://www.google.com/maps?q=Via%20Tuderte%2C%20428/A%2C%20Narni%20%28TR%29&t=k&z=16&output=embed"
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"
-                        allowfullscreen></iframe>
+                <div class="consent-embed" data-consent-embed>
+                    <div class="consent-embed__placeholder" data-consent-placeholder>
+                        <p>La mappa di Google si carica solo dopo un tuo clic o con il consenso ai contenuti esterni.</p>
+                        <button type="button" class="button button-outline" data-consent-load>Mostra la mappa</button>
+                    </div>
+                    <iframe title="Mappa dello studio di Narni, vista satellite"
+                            data-consent-src="https://www.google.com/maps?q=Via%20Tuderte%2C%20428/A%2C%20Narni%20%28TR%29&t=k&z=16&output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen hidden></iframe>
+                </div>
             </article>
         </div>
             </div>
@@ -209,7 +217,7 @@
             <a href="../di-cosa-mi-occupo/">Di cosa mi occupo</a>
             <a href="../domande-frequenti/">Domande frequenti</a>
             <a href="../contatti/">Contatti</a>
-            <a href="../privacy/">Privacy policy</a>
+            <a href="../privacy/">Privacy e cookie</a>
         </div>
 
         <div>
@@ -223,8 +231,8 @@
     </div>
 
     <div class="footer-bottom">
-        <span>© <span id="anno-corrente">2026</span> Dott.ssa Maddalena Pimponi · Psicologa</span>
-        <span>Orvieto · Narni · Online</span>
+        <span>© <span id="anno-corrente">2026</span> Dott.ssa Maddalena Pimponi · Psicologa · P.IVA 01733700551</span>
+        <span class="footer-bottom-links">Orvieto · Narni · Online · <button type="button" class="footer-link-button" data-cookie-open>Preferenze cookie</button></span>
     </div>
 </footer>
 
@@ -234,6 +242,17 @@
     </svg>
 </a>
 
+    <div id="cookieBanner" class="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookieTitle" hidden>
+        <button type="button" class="cookie-banner__close" data-cookie-action="necessary" aria-label="Chiudi senza accettare: solo cookie necessari">×</button>
+        <h2 id="cookieTitle">Cookie e contenuti esterni</h2>
+        <p>Questo sito usa solo cookie tecnici. Le mappe di Google si caricano solo dopo un tuo clic o con il consenso. <a href="../privacy/">Informativa privacy e cookie</a>.</p>
+        <div class="cookie-banner__actions">
+            <button type="button" class="button button-outline" data-cookie-action="necessary">Solo necessari</button>
+            <button type="button" class="button button-primary" data-cookie-action="all">Accetta tutti</button>
+        </div>
+    </div>
+
+    <script src="../js/consent.js"></script>
     <script src="../js/navigation.js"></script>
     <script src="../js/form.js"></script>
 </body>

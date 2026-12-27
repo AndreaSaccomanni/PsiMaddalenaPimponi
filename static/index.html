@@ -240,7 +240,7 @@
             <a href="./di-cosa-mi-occupo/">Di cosa mi occupo</a>
             <a href="./domande-frequenti/">Domande frequenti</a>
             <a href="./contatti/">Contatti</a>
-            <a href="./privacy/">Privacy policy</a>
+            <a href="./privacy/">Privacy e cookie</a>
         </div>
 
         <div>
@@ -254,8 +254,8 @@
     </div>
 
     <div class="footer-bottom">
-        <span>© <span id="anno-corrente">2026</span> Dott.ssa Maddalena Pimponi · Psicologa</span>
-        <span>Orvieto · Narni · Online</span>
+        <span>© <span id="anno-corrente">2026</span> Dott.ssa Maddalena Pimponi · Psicologa · P.IVA 01733700551</span>
+        <span class="footer-bottom-links">Orvieto · Narni · Online · <button type="button" class="footer-link-button" data-cookie-open>Preferenze cookie</button></span>
     </div>
 </footer>
 
@@ -265,6 +265,17 @@
     </svg>
 </a>
 
+    <div id="cookieBanner" class="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookieTitle" hidden>
+        <button type="button" class="cookie-banner__close" data-cookie-action="necessary" aria-label="Chiudi senza accettare: solo cookie necessari">×</button>
+        <h2 id="cookieTitle">Cookie e contenuti esterni</h2>
+        <p>Questo sito usa solo cookie tecnici. Le mappe di Google si caricano solo dopo un tuo clic o con il consenso. <a href="./privacy/">Informativa privacy e cookie</a>.</p>
+        <div class="cookie-banner__actions">
+            <button type="button" class="button button-outline" data-cookie-action="necessary">Solo necessari</button>
+            <button type="button" class="button button-primary" data-cookie-action="all">Accetta tutti</button>
+        </div>
+    </div>
+
+    <script src="./js/consent.js"></script>
     <script src="./js/navigation.js"></script>
 </body>
 

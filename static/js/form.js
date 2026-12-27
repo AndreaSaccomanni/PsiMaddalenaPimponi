@@ -55,7 +55,6 @@
         const righe = [
             `Nome: ${modulo.elements.nome.value.trim()}`,
             `Email: ${modulo.elements.email.value.trim()}`,
-            `Telefono: ${modulo.elements.telefono.value.trim() || "non indicato"}`,
             `Argomento: ${modulo.elements.argomento.value || "non indicato"}`,
             "",
             modulo.elements.messaggio.value.trim(),
@@ -97,7 +96,6 @@
                 body: JSON.stringify({
                     nome: modulo.elements.nome.value.trim(),
                     email: modulo.elements.email.value.trim(),
-                    telefono: modulo.elements.telefono.value.trim(),
                     argomento: modulo.elements.argomento.value,
                     messaggio: modulo.elements.messaggio.value.trim(),
                 }),

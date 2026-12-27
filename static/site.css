@@ -75,6 +75,9 @@
 
 * { box-sizing: border-box; }
 
+/* L'attributo hidden deve vincere anche sui display: flex/grid usati dai componenti. */
+[hidden] { display: none !important; }
+
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 150px;
@@ -1030,8 +1033,12 @@ blockquote cite {
 
 .privacy-content { max-width: var(--content-narrow); }
 .privacy-content h2 { margin: 2em 0 .5em; font-size: 1.5rem; }
+.privacy-content h3 { margin: 1.6em 0 .4em; font-size: 1.08rem; line-height: 1.35; }
 .privacy-content p { color: var(--ink-soft); }
 .privacy-content a { color: var(--ink); }
+.privacy-content ul { margin: 0 0 1em; padding-left: 1.25em; color: var(--ink-soft); }
+.privacy-content li { margin-bottom: .4em; }
+.privacy-content code { padding: 2px 5px; background: var(--blush); border-radius: 5px; font-size: .9em; word-break: break-word; }
 
 /* ---------- Contatti ---------- */
 
@@ -1195,6 +1202,23 @@ blockquote cite {
     border: 0;
 }
 
+/* Segnaposto della mappa: nessun iframe esterno parte prima di un clic o del consenso. */
+.consent-embed { background: var(--blush); }
+.consent-embed__placeholder {
+    min-height: 230px;
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+    color: var(--muted);
+    font-size: var(--text-sm);
+}
+.consent-embed__placeholder p { max-width: 34ch; margin: 0; line-height: 1.6; }
+.consent-embed__placeholder .button { min-height: 42px; padding: 10px 16px; font-size: var(--text-xs); }
+
 /* Campo esca per i bot: invisibile agli occhi e agli screen reader, non raggiungibile da tastiera. */
 .form-honeypot {
     position: absolute;
@@ -1304,6 +1328,88 @@ blockquote cite {
     .whatsapp-float { width: 54px; height: 54px; }
 }
 
+/* ---------- Banner cookie e consenso ---------- */
+
+.cookie-banner {
+    position: fixed;
+    z-index: 60;
+    left: 24px;
+    right: 96px;
+    bottom: 18px;
+    max-width: 620px;
+    padding: 22px 56px 20px 24px;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-2);
+}
+
+.cookie-banner h2 {
+    margin: 0 0 6px;
+    font-family: "DM Sans", sans-serif;
+    font-size: var(--text-lead);
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.cookie-banner p {
+    margin: 0 0 14px;
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+}
+
+.cookie-banner p a { color: var(--ink); text-decoration: underline; }
+
+/* La X sta in alto a destra, è un vero bottone e ha un'area di tocco di 44px. */
+.cookie-banner__close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    font: inherit;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.cookie-banner__close:hover { color: var(--ink); background: var(--blush); }
+
+.cookie-banner__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cookie-banner__actions .button { min-height: 42px; padding: 10px 18px; font-size: var(--text-xs); }
+
+.footer-bottom-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 6px; }
+.footer-link-button {
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+.footer-link-button:hover { color: var(--white); }
+
+@media (max-width: 640px) {
+    .cookie-banner {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        padding: 20px 48px 18px 18px;
+    }
+    .cookie-banner__actions .button { flex: 1 1 auto; justify-content: center; }
+}
+
 /* ---------- Errori runtime ---------- */
 
 #blazor-error-ui {
@@ -1382,6 +1488,7 @@ blockquote cite {
 
 @media (max-width: 760px) {
     :root { --section-y: 58px; }
+    .footer-bottom-links { justify-content: flex-start; }
 
     .header-inner { min-height: 72px; }
     .desktop-nav { display: none; }
